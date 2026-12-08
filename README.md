@@ -8,7 +8,7 @@ A disciplined paper-trading bot for pump.fun's 6-hour replay: it buys fresh coin
 
 ## Strategy
 
-- **Entry:** a coin in its first ~30 trades, price up 2–10% from its first trade, with buys dominating recent SOL volume, market cap under 120 SOL. Small fixed size (0.25 SOL, capped at 1% of real reserves), at most 5 open positions.
+- **Entry:** a coin in its first ~30 trades, price up 2–10% from its first trade, with buys making up at least 70% of the last 5 trades' SOL volume, market cap under 120 SOL. Small fixed size (0.25 SOL, capped at 1% of real reserves), at most 5 open positions.
 - **Exit:** time only — sell the whole position 350 slots (~2–3 min) after entry, whatever the price. No stop-loss, no take-profit, no trailing stop: on the dev window every one of those lost money versus the pure time exit (stops lock in gap-downs, targets cut the runners that pay for the losers).
 - **Risk controls:** 15% equity-drawdown halt on new entries, 120-slot cooldown after a full exit, sells scaled down when the quote-out would exceed the curve's real SOL reserves (a full-size sell there is rejected outright and would pin the position slot forever).
 - Fully deterministic: no clock, no randomness, no environment reads. The wire protocol (`agent-fun/replay/v2`) is handled by the kit's SDK shim in `vendor/`.
